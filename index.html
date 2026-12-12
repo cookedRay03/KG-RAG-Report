@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary mini-project KnowledgeGraph-RAG: Halal Menu Recomendation for Hypertension Clinical Diet</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #222;
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100% - 32px, 780px);
+      margin: 36px auto;
+      padding: 32px;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1rem;
+    }
+
+    ul {
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+
+    li { margin: 4px 0; }
+
+    .directory ul {
+      margin: 4px 0;
+    }
+
+    p { margin: 8px 0; }
+
+    .graph-image {
+      display: block;
+      width: min(100%, 642px);
+      height: auto;
+      margin: 14px 0;
+      border: 1px solid #ddd;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        width: 100%;
+        margin: 0 auto;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Summary mini-project KnowledgeGraph-RAG: Halal Menu Recomendation for Hypertension Clinical Diet</h1>
+
+    <h2>Tech used:</h2>
+    <ul>
+      <li>Database: Neo4J Graph</li>
+      <li>Bahasa Pemrograman Backend: Python</li>
+      <li>Framework Frontend: Streamlit</li>
+      <li>Api key for LLM integrated: Groq</li>
+    </ul>
+
+    <h2>Project directory:</h2>
+    <div class="directory">
+      <ul>
+        <li>dataset
+          <ul>
+            <li><a href="https://drive.google.com/file/d/1xOivLvu9zvQYZSCBVelDt4MD0nIit_lb/view?usp=sharing" target="_blank" rel="noopener noreferrer">tkpi-2017.csv</a></li>
+            <li><a href="https://drive.google.com/file/d/1JSlPAjsGBy-IfJS38jxAkXTfZTjCiXWL/view?usp=sharing" target="_blank" rel="noopener noreferrer">daftar_constraint_hipertensi.csv</a></li>
+            <li><a href="https://drive.google.com/file/d/1wBmsyLb7AOIl4Gn0rzzv3-8wCM5p1f2S/view?usp=sharing" target="_blank" rel="noopener noreferrer">foods_menu.csv</a></li>
+            <li><a href="https://drive.google.com/file/d/1X1mpD1YngZUjxAGlLwsYNqua0by9kyri/view?usp=sharing" target="_blank" rel="noopener noreferrer">nodes_relation.csv</a></li>
+          </ul>
+          <img class="graph-image" src="assets/graph-overview.png" alt="Visualisasi graph Neo4j">
+        </li>
+        <li>references
+          <ul>
+            <li>5_papers
+              <ul>
+                <li><a href="https://drive.google.com/file/d/13gcvAkaAz6Ka87Ybfr8jIF6xUdCrcP7P/view?usp=sharing" target="_blank" rel="noopener noreferrer">01_GraphRAG_Personalized_Nutrition.pdf</a></li>
+                <li><a href="https://drive.google.com/file/d/1Jvl-HX5He62hanLUNbIIVMCOr1I7qS95/view?usp=sharing" target="_blank" rel="noopener noreferrer">02_ShenNongDiet.pdf</a></li>
+                <li><a href="https://drive.google.com/file/d/1FcXdTl8a-Vc1wVIJJSvK8upSQy2ZzSim/view?usp=sharing" target="_blank" rel="noopener noreferrer">03_KG4NH.pdf</a></li>
+                <li><a href="https://drive.google.com/file/d/1KZhpuF7Dc3Is5mtoHdqjBe3NayBcYR6U/view?usp=sharing" target="_blank" rel="noopener noreferrer">04_Halal_Traceability.pdf</a></li>
+                <li><a href="https://drive.google.com/file/d/1vD2o2U82wfHXDbC6i2yBsvBooOTkMDPD/view?usp=sharing" target="_blank" rel="noopener noreferrer">05_Blockchain_Halal.pdf</a></li>
+              </ul>
+            </li>
+            <li>other
+              <ul>
+                <li><a href="https://drive.google.com/file/d/11MBbtpKRYjkLR86fV2gGxnYd3ErcwT78/view?usp=sharing" target="_blank" rel="noopener noreferrer">TKPI-2017.pdf</a></li>
+                <li><a href="https://drive.google.com/file/d/1U39Jonk1vt47L-465JLDC19n2IHPoLa_/view?usp=sharing" target="_blank" rel="noopener noreferrer">KEPUTUSAN MENTERI KESEHATAN REPUBLIK INDONESIA.pdf</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>main_programs
+          <ul>
+            <li>.env</li>
+            <li>import_data.py</li>
+            <li>rag.py</li>
+            <li>app.py</li>
+            <li>requirements.txt</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Penjelasan:</h2>
+    <h3>Dataset:</h3>
+    <p>Dataset disimpan dalam Neo4j Graph DBMS dan terdiri atas tiga jenis node: Food (menu), Constraint (kriteria), dan TKPI (bahan beserta komposisi pangannya). Data komposisi pangan merujuk pada TKPI-2017 dengan 22 atribut, seperti protein, kalium, kalsium, karbohidrat, dan lain lain. Data constraint memiliki 11 atribut, antara lain parameter, operator, nilai batas/rentang, satuan, dan lain lain. Sumber yang tercatat mencakup WHO, NHLBI DASH, dan aturan internal. Terdapat dua jenis relasi: EVALUATES (Constraint -&gt; Food) dan CONTAINS (Food -&gt; TKPI).</p>
+
+    <h3>Program:</h3>
+    <p>Program terdiri atas import_data.py untuk mengimpor data CSV ke dalam node dan relasi Neo4j. rag.py menangani preprocessing teks, pencarian leksikal dan pemeringkatan Top-K, perhitungan estimasi kandungan gizi, serta penyusunan evidence. app.py merupakan entry point aplikasi Streamlit untuk menerima input dan menampilkan hasil.</p>
+
+    <h3>Hasil:</h3>
+    <p>Program menerima input pengguna berupa teks bahasa alami. Teks diproses dengan mengubahnya menjadi huruf kecil, melakukan tokenisasi, serta menghapus stopword dan token yang panjangnya kurang dari tiga karakter. Selanjutnya, sistem mencari kandidat menu berdasarkan kecocokan leksikal dan mengurutkannya dengan pemeringkatan Top-K. Sistem menghitung estimasi kandungan gizi berdasarkan data bahan yang tersedia, lalu menyusun evidence sebagai dasar jawaban. Terdapat dua opsi: Raw RAG menyusun evidence menjadi jawaban menggunakan Python, sedangkan mode LLM mengirim evidence ke Groq API untuk menghasilkan jawaban.</p>
+  </main>
+</body>
+</html>
