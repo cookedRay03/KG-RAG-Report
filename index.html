@@ -58,6 +58,14 @@
       border: 1px solid #ddd;
     }
 
+    .app-image {
+      display: block;
+      width: min(100%, 980px);
+      height: auto;
+      margin: 14px 0;
+      border: 1px solid #ddd;
+    }
+
     @media (max-width: 520px) {
       main {
         width: 100%;
@@ -131,6 +139,9 @@
 
     <h3>Hasil:</h3>
     <p>Program menerima input pengguna berupa teks bahasa alami. Teks diproses dengan mengubahnya menjadi huruf kecil, melakukan tokenisasi, serta menghapus stopword dan token yang panjangnya kurang dari tiga karakter. Selanjutnya, sistem mencari kandidat menu berdasarkan kecocokan leksikal dan mengurutkannya dengan pemeringkatan Top-K. Sistem menghitung estimasi kandungan gizi berdasarkan data bahan yang tersedia, lalu menyusun evidence sebagai dasar jawaban. Terdapat dua opsi: Raw RAG menyusun evidence menjadi jawaban menggunakan Python, sedangkan mode LLM mengirim evidence ke Groq API untuk menghasilkan jawaban.</p>
+    <img class="app-image" src="assets/tampilan-pengguna.png" alt="Tampilan hasil aplikasi Streamlit">
+
+    <p><a href="https://github.com/cookedRay03/KG-RAG" target="_blank" rel="noopener noreferrer">https://github.com/cookedRay03/KG-RAG</a></p>
   </main>
 </body>
 </html>
